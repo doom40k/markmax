@@ -181,14 +181,14 @@ export function ImportModal({ onClose, onImport }: Props) {
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 rounded-md border border-[#d4d4d4] px-4 text-sm text-[#444] transition-colors hover:border-black hover:text-black"
+                className="h-10 rounded-md border border-[#d4d4d4] px-4 text-sm text-[#444] transition-colors hover:border-black hover:text-black active:bg-[#f5f5f5] sm:h-9"
               >
                 取消
               </button>
               <button
                 type="button"
                 onClick={() => void start()}
-                className="h-9 rounded-md bg-black px-4 text-sm font-medium text-white transition-colors hover:bg-[#333]"
+                className="h-10 rounded-md bg-black px-4 text-sm font-medium text-white transition-colors hover:bg-[#333] active:bg-[#222] sm:h-9"
               >
                 开始导入
               </button>
@@ -220,7 +220,7 @@ export function ImportModal({ onClose, onImport }: Props) {
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 rounded-md bg-black px-4 text-sm font-medium text-white transition-colors hover:bg-[#333]"
+                className="h-10 rounded-md bg-black px-4 text-sm font-medium text-white transition-colors hover:bg-[#333] active:bg-[#222] sm:h-9"
               >
                 完成
               </button>

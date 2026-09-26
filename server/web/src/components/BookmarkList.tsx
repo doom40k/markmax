@@ -30,8 +30,8 @@ export function BookmarkList({ bookmarks, view, onEdit, onDelete, onRestore, onC
   }
 
   return (
-    <div className="mt-6 overflow-hidden rounded-lg border border-[#e5e5e5] bg-white">
-      <div className="flex items-center justify-between border-b border-[#e5e5e5] bg-[#fafafa] px-4 py-2">
+    <div className="mt-3 md:mt-6 overflow-hidden rounded-lg border border-[#e5e5e5] bg-white shadow-sm">
+      <div className="flex items-center justify-between border-b border-[#e5e5e5] bg-[#fafafa] px-3.5 py-2 md:px-4">
         <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#999]">
           {bookmarks.length} 条书签
         </p>

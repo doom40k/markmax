@@ -73,7 +73,7 @@ export function TagInput({
         }}
         placeholder={value.length === 0 ? placeholder : ''}
         spellCheck={false}
-        className="min-w-24 flex-1 border-0 bg-transparent py-0.5 text-sm text-black outline-none placeholder:text-[#bbb]"
+        className="min-w-24 flex-1 border-0 bg-transparent py-0.5 text-base md:text-sm text-black outline-none placeholder:text-[#bbb]"
       />
     </div>
   )

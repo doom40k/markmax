@@ -7,26 +7,34 @@ interface Props {
   error?: string | null
 }
 
+function getDefaultBase(): string {
+  if (typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null') {
+    return window.location.origin
+  }
+  return 'http://localhost:8080'
+}
+
 const inputCls =
-  'h-10 w-full rounded-md border border-[#d4d4d4] bg-white px-3 font-mono text-sm text-black placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5]'
+  'h-11 md:h-10 w-full rounded-md border border-[#d4d4d4] bg-white px-3 font-mono text-base md:text-sm text-black placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5]'
 
 export function TokenGate({ onConnect, initialBase, initialToken, error }: Props) {
-  const [base, setBase] = useState(initialBase ?? 'http://localhost:8080')
+  const defaultBase = getDefaultBase()
+  const [base, setBase] = useState(initialBase || defaultBase)
   const [token, setToken] = useState(initialToken ?? '')
 
   function submit(e: FormEvent) {
     e.preventDefault()
-    const b = base.trim()
+    const b = base.trim().replace(/\/+$/, '')
     const t = token.trim()
     if (!b || !t) return
     onConnect(b, t)
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white px-6">
+    <div className="flex min-h-dvh items-center justify-center bg-white px-6 py-8">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center bg-black font-mono text-lg font-semibold text-white">
+          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-black font-mono text-lg font-semibold text-white shadow-sm">
             m
           </div>
           <div>
@@ -45,7 +53,7 @@ export function TokenGate({ onConnect, initialBase, initialToken, error }: Props
             <input
               value={base}
               onChange={(e) => setBase(e.target.value)}
-              placeholder="http://localhost:8080"
+              placeholder={defaultBase}
               spellCheck={false}
               autoComplete="off"
               className={inputCls}
@@ -68,7 +76,7 @@ export function TokenGate({ onConnect, initialBase, initialToken, error }: Props
           {error && <p className="text-xs text-red-600">{error}</p>}
           <button
             type="submit"
-            className="h-10 w-full rounded-md bg-black font-medium text-white transition-colors hover:bg-[#333]"
+            className="h-11 md:h-10 w-full rounded-md bg-black font-medium text-white transition-colors hover:bg-[#333] active:bg-[#222]"
           >
             连接
           </button>

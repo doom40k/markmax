@@ -133,6 +133,7 @@ interface Props {
   onDeleteFolder: (name: string) => Promise<void>
   /** 移动端抽屉开关：桌面端（md:）始终常驻，忽略此值 */
   mobileOpen: boolean
+  onImport?: () => void
 }
 
 export function Sidebar({
@@ -153,6 +154,7 @@ export function Sidebar({
   onRenameFolder,
   onDeleteFolder,
   mobileOpen,
+  onImport,
 }: Props) {
   const tree = useMemo(() => buildTree(folderInfos), [folderInfos])
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
@@ -205,21 +207,21 @@ export function Sidebar({
               {n.label}
             </button>
             <span className="shrink-0 font-mono text-xs opacity-60">{n.count}</span>
-            <div className="flex shrink-0 gap-1 font-mono text-[13px] opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
+            <div className="flex shrink-0 items-center gap-0.5 font-mono text-[13px] opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
               <button
                 title="新建子文件夹"
                 onClick={() => {
                   expand(n.name)
                   setInline({ mode: 'new', parent: n.name })
                 }}
-                className={`px-1.5 ${active ? 'hover:text-white/70' : 'hover:text-black'}`}
+                className={`flex h-7 w-7 items-center justify-center rounded ${active ? 'hover:text-white/70 active:bg-white/20' : 'hover:text-black active:bg-black/10'} md:h-auto md:w-auto md:px-1.5`}
               >
                 ＋
               </button>
               <button
                 title="重命名"
                 onClick={() => setInline({ mode: 'rename', path: n.name })}
-                className={`px-1.5 ${active ? 'hover:text-white/70' : 'hover:text-black'}`}
+                className={`flex h-7 w-7 items-center justify-center rounded ${active ? 'hover:text-white/70 active:bg-white/20' : 'hover:text-black active:bg-black/10'} md:h-auto md:w-auto md:px-1.5`}
               >
                 ✎
               </button>
@@ -230,7 +232,7 @@ export function Sidebar({
                     void onDeleteFolder(n.name).then(() => setInline(null))
                   }
                 }}
-                className={active ? 'px-1.5 hover:text-red-400' : 'px-1.5 hover:text-red-600'}
+                className={`flex h-7 w-7 items-center justify-center rounded ${active ? 'hover:text-red-400 active:bg-white/20' : 'hover:text-red-600 active:bg-red-50'} md:h-auto md:w-auto md:px-1.5`}
               >
                 ✕
               </button>
@@ -266,7 +268,7 @@ export function Sidebar({
     <aside
       className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] shrink-0 flex-col border-r border-[#e5e5e5] bg-[#fafafa] shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
         mobileOpen ? 'translate-x-0' : 'pointer-events-none -translate-x-full'
-      } md:static md:z-auto md:w-60 md:max-w-none md:translate-x-0 md:shadow-none md:transition-none`}
+      } pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] md:static md:z-auto md:w-60 md:max-w-none md:translate-x-0 md:shadow-none md:transition-none md:py-0`}
     >
       <div className="flex items-center gap-2 px-4 pb-4 pt-5">
         <div className="flex h-7 w-7 items-center justify-center bg-black font-mono text-sm font-semibold text-white">
@@ -295,6 +297,19 @@ export function Sidebar({
           />
           <NavItem active={view === 'trash'} onClick={() => onViewChange('trash')} label="回收站" count={trashCount} />
         </div>
+
+        {/* 移动端专属导入书签入口 */}
+        {onImport && (
+          <div className="mt-2.5 md:hidden">
+            <button
+              onClick={onImport}
+              className="group flex w-full items-center justify-between rounded-md border border-[#d4d4d4] bg-white px-3 py-2 text-left text-[14px] text-[#444] transition-colors hover:border-black hover:text-black active:bg-[#f5f5f5]"
+            >
+              <span>导入书签…</span>
+              <span className="font-mono text-xs text-[#999]">HTML</span>
+            </button>
+          </div>
+        )}
 
         {(tree.length > 0 || inline?.mode === 'new' && inline.parent === undefined) && (
           <>
@@ -351,7 +366,7 @@ export function Sidebar({
         </p>
         <button
           onClick={onDisconnect}
-          className="mt-2 w-full rounded-md border border-[#d4d4d4] bg-white py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#666] transition-colors hover:border-black hover:text-black"
+          className="mt-2 w-full rounded-md border border-[#d4d4d4] bg-white py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#666] transition-colors hover:border-black hover:text-black active:bg-[#f5f5f5]"
         >
           断开连接
         </button>

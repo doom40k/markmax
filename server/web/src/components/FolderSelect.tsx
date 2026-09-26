@@ -10,7 +10,7 @@ interface Props {
 }
 
 const inputCls =
-  'h-10 w-full cursor-text rounded-md border border-[#d4d4d4] bg-white pl-3 pr-8 text-sm text-black placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5]'
+  'h-11 md:h-10 w-full cursor-text rounded-md border border-[#d4d4d4] bg-white pl-3 pr-8 text-base md:text-sm text-black placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5]'
 
 /** 文件夹选择器：可搜索、可从列表选择、也可直接输入新名字（保存时自动登记）。 */
 export function FolderSelect({

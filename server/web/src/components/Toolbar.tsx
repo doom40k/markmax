@@ -12,13 +12,13 @@ interface Props {
 
 export function Toolbar({ q, onQChange, searchRef, onNew, onImport, onMenu }: Props) {
   return (
-    <div className="border-b border-[#e5e5e5] px-4 py-3 md:px-8 md:py-4">
+    <div className="border-b border-[#e5e5e5] px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-8 md:py-4">
       <div className="mx-auto flex max-w-3xl items-center gap-2 md:gap-3">
         {onMenu && (
           <button
             onClick={onMenu}
             aria-label="打开菜单"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#d4d4d4] text-[#444] transition-colors hover:border-black hover:text-black md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#d4d4d4] text-[#444] transition-colors hover:border-black hover:text-black active:bg-[#f5f5f5] md:hidden"
           >
             <svg
               width="16"
@@ -44,7 +44,7 @@ export function Toolbar({ q, onQChange, searchRef, onNew, onImport, onMenu }: Pr
             onChange={(e) => onQChange(e.target.value)}
             placeholder="搜索标题、网址、备注、标签…"
             spellCheck={false}
-            className="h-10 w-full rounded-md border border-[#d4d4d4] bg-white pl-3.5 pr-3 font-mono text-sm placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5] md:pl-7"
+            className="h-10 w-full rounded-md border border-[#d4d4d4] bg-white pl-3.5 pr-3 font-mono text-base md:text-sm placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5] md:pl-7"
           />
         </div>
         <button

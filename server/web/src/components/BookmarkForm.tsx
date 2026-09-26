@@ -11,7 +11,7 @@ interface Props {
 }
 
 const inputCls =
-  'h-10 w-full rounded-md border border-[#d4d4d4] bg-white px-3 text-sm text-black placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5]'
+  'h-11 md:h-10 w-full rounded-md border border-[#d4d4d4] bg-white px-3 text-base md:text-sm text-black placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5]'
 
 const labelCls = 'mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[#666]'
 
@@ -113,7 +113,7 @@ export function BookmarkForm({ bookmark, folders, onClose, onSave }: Props) {
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
               placeholder="值得记住的内容…"
-              className="w-full rounded-md border border-[#d4d4d4] bg-white px-3 py-2 text-sm placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5]"
+              className="w-full rounded-md border border-[#d4d4d4] bg-white px-3 py-2 text-base md:text-sm placeholder:text-[#bbb] focus:border-black focus:outline-none focus:ring-2 focus:ring-[#e5e5e5]"
             />
           </div>
           {error && <p className="text-xs text-red-600">{error}</p>}
@@ -123,14 +123,14 @@ export function BookmarkForm({ bookmark, folders, onClose, onSave }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="h-9 rounded-md border border-[#d4d4d4] px-4 text-sm text-[#444] transition-colors hover:border-black hover:text-black"
+            className="h-10 rounded-md border border-[#d4d4d4] px-4 text-sm text-[#444] transition-colors hover:border-black hover:text-black sm:h-9"
           >
             取消
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="h-9 rounded-md bg-black px-4 text-sm font-medium text-white transition-colors hover:bg-[#333] disabled:cursor-not-allowed disabled:bg-[#ccc]"
+            className="h-10 rounded-md bg-black px-4 text-sm font-medium text-white transition-colors hover:bg-[#333] active:bg-[#222] disabled:cursor-not-allowed disabled:bg-[#ccc] sm:h-9"
           >
             {saving ? '保存中…' : bookmark ? '保存修改' : '创建书签'}
           </button>

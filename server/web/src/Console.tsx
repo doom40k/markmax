@@ -233,6 +233,10 @@ export function Console({ api, onDisconnect }: Props) {
         onRenameFolder={handleRenameFolder}
         onDeleteFolder={handleDeleteFolder}
         mobileOpen={drawerOpen}
+        onImport={() => {
+          setDrawerOpen(false)
+          setImportOpen(true)
+        }}
       />
 
       <main className="flex min-w-0 flex-1 flex-col">
@@ -244,7 +248,7 @@ export function Console({ api, onDisconnect }: Props) {
           onImport={() => setImportOpen(true)}
           onMenu={() => setDrawerOpen(true)}
         />
-        <div className="flex-1 overflow-y-auto px-4 pb-16 md:px-8">
+        <div className="flex-1 overflow-y-auto px-3 pb-[max(4rem,calc(env(safe-area-inset-bottom)+2rem))] md:px-8 md:pb-16">
           <div className="mx-auto max-w-3xl">
             {!loaded ? (
               <p className="py-24 text-center font-mono text-xs uppercase tracking-[0.3em] text-[#999]">

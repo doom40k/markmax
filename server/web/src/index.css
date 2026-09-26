@@ -26,3 +26,7 @@ html {
 button:not(:disabled) {
   cursor: pointer;
 }
+
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}

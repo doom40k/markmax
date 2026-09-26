@@ -80,7 +80,7 @@ export default function App() {
 
 function BootScreen() {
   return (
-    <div className="flex h-screen items-center justify-center bg-white">
+    <div className="flex h-dvh items-center justify-center bg-white">
       <p className="animate-pulse font-mono text-xs uppercase tracking-[0.3em] text-[#999]">
         markmax · 连接中…
       </p>

@@ -44,13 +44,13 @@ export function ConfirmDialog({
           <button
             onClick={onCancel}
             autoFocus
-            className="rounded-md border border-[#d4d4d4] px-4 py-1.5 text-sm text-[#666] transition-colors hover:border-black hover:text-black"
+            className="h-10 rounded-md border border-[#d4d4d4] px-4 text-sm text-[#666] transition-colors hover:border-black hover:text-black active:bg-[#f5f5f5] sm:h-9"
           >
             {cancelText}
           </button>
           <button
             onClick={onConfirm}
-            className="rounded-md bg-black px-4 py-1.5 text-sm text-white transition-colors hover:bg-[#333]"
+            className="h-10 rounded-md bg-black px-4 text-sm text-white transition-colors hover:bg-[#333] active:bg-[#222] sm:h-9"
           >
             {confirmText}
           </button>
