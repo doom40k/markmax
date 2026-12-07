@@ -1,4 +1,4 @@
-# markmax
+# 墨签 - markmax
 
 轻量自托管书签管理。Chrome 插件管理书签，服务端集中存储与备份；可选安装桌面效率插件（Alfred workflow / Raycast 插件）与本机同步 CLI，让书签在本地秒级可查。
 
